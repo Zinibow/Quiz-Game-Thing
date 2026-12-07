@@ -4,6 +4,7 @@ A command-line trivia game.
 
 ## Videos
 - [Code Demo](https://youtu.be/uMqozBL8UBc)
+- [Code Walkthrough](https://youtu.be/8uclpwp9lKY)
 
 ## Features & Backlog
 
