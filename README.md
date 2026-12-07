@@ -2,6 +2,9 @@
 
 A command-line trivia game.
 
+## Videos
+- [Code Demo](https://youtu.be/uMqozBL8UBc)
+
 ## Features & Backlog
 
 ### MVP
