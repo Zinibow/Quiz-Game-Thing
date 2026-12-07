@@ -51,6 +51,16 @@ def get_choice(num_options):
         return choice
 
 
+def ask_replay():
+    while True:
+        ans = input("\nplay again? (y/n): ").strip().lower()
+        if ans in ("y", "yes"):
+            return True
+        if ans in ("n", "no"):
+            return False
+        print("just type y or n")
+
+
 def run_quiz():
     show_intro()
 
@@ -78,6 +88,21 @@ def run_quiz():
     pct = (score / total) * 100
     print(f"\nfinal score: {score}/{total} ({pct:.0f}%)")
 
+    if score == total:
+        print("all of them, clean run")
+    elif score >= total / 2:
+        print("not bad")
+    else:
+        print("rough one, try again")
+
+
+def main():
+    while True:
+        run_quiz()
+        if not ask_replay():
+            print("alright, later")
+            break
+
 
 if __name__ == "__main__":
-    run_quiz()
+    main()
