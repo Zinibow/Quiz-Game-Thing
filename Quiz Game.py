@@ -27,8 +27,8 @@ questions = [
 
 def show_intro():
     print("\n=== CLI Quiz Game ===")
-    print("type the number of your answer and hit enter")
-    print("bad inputs won't crash it, it just asks again\n")
+    print("questions are shuffled every round")
+    print("type the number of your answer and hit enter\n")
 
 
 def get_choice(num_options):
@@ -53,10 +53,15 @@ def get_choice(num_options):
 
 def run_quiz():
     show_intro()
-    score = 0
 
-    for i, item in enumerate(questions, start=1):
-        print(f"\nQ{i}: {item['q']}")
+    deck = questions.copy()
+    random.shuffle(deck)
+
+    score = 0
+    total = len(deck)
+
+    for i, item in enumerate(deck, start=1):
+        print(f"\nQ{i}/{total}: {item['q']}")
         opts = item["options"]
         for idx, opt in enumerate(opts, start=1):
             print(f"  {idx}) {opt}")
@@ -70,7 +75,8 @@ def run_quiz():
         else:
             print(f"nah, it was {item['ans']}")
 
-    print(f"\nfinal score: {score}/{len(questions)}")
+    pct = (score / total) * 100
+    print(f"\nfinal score: {score}/{total} ({pct:.0f}%)")
 
 
 if __name__ == "__main__":
