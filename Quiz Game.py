@@ -28,7 +28,27 @@ questions = [
 def show_intro():
     print("\n=== CLI Quiz Game ===")
     print("type the number of your answer and hit enter")
-    print("let's see how you do\n")
+    print("bad inputs won't crash it, it just asks again\n")
+
+
+def get_choice(num_options):
+    while True:
+        raw = input(f"pick 1-{num_options}: ").strip()
+
+        if raw == "":
+            print("empty input, try again")
+            continue
+
+        if not raw.isdigit():
+            print("needs to be a number")
+            continue
+
+        choice = int(raw)
+        if choice < 1 or choice > num_options:
+            print(f"pick between 1 and {num_options}")
+            continue
+
+        return choice
 
 
 def run_quiz():
@@ -37,11 +57,12 @@ def run_quiz():
 
     for i, item in enumerate(questions, start=1):
         print(f"\nQ{i}: {item['q']}")
-        for idx, opt in enumerate(item["options"], start=1):
+        opts = item["options"]
+        for idx, opt in enumerate(opts, start=1):
             print(f"  {idx}) {opt}")
 
-        pick = int(input("your pick: "))
-        chosen = item["options"][pick - 1]
+        pick = get_choice(len(opts))
+        chosen = opts[pick - 1]
 
         if chosen == item["ans"]:
             score += 1
